@@ -25,9 +25,9 @@ Tailspin Toys utiliza la habilidad `quality-checks` para las pruebas unitarias, 
 Las habilidades de agente reúnen instrucciones de tareas reutilizables, scripts ejecutables y recursos de apoyo que un agente carga cuando los necesita. En esencia, son una carpeta con el nombre de la habilidad y un archivo Markdown llamado `SKILL.md`. Este archivo contiene frontmatter con un nombre y una descripción que definen la habilidad, una introducción sobre lo que hace e indicaciones sobre cuándo debe invocarse. La carpeta también puede contener subcarpetas con scripts y otros recursos que utilizará la habilidad.
 
 > [!NOTE]
-> Una habilidad no necesita carpetas ni archivos adicionales. En nuestro ejemplo, la habilidad ejecutará comandos `npm` para iniciar las pruebas y los linters, así que no necesitamos archivos auxiliares.
+> Una habilidad no necesita carpetas ni archivos adicionales. La habilidad `quality-checks` de Tailspin Toys solo contiene `SKILL.md` porque utiliza los comandos existentes del proyecto.
 
-Las habilidades pueden residir en la carpeta `.github/skills` de un proyecto para convertirse en un recurso del repositorio que el resto del equipo pueda compartir y reutilizar, o en la carpeta raíz de Copilot, que suele ser `~/.copilot/skills`.
+Las habilidades pueden residir en la carpeta `.github/skills` de un proyecto para convertirse en un recurso del repositorio que el resto del equipo pueda compartir y reutilizar, o en la carpeta personal de habilidades `~/.copilot/skills`.
 
 ## Explorar la habilidad
 
@@ -35,6 +35,7 @@ Las habilidades pueden residir en la carpeta `.github/skills` de un proyecto par
 2. Busca `.github/skills/quality-checks/SKILL.md`.
 3. Lee `name` y `description` al principio. Observa que la descripción ayuda a Copilot a comprender cuándo debe invocar la habilidad.
 4. Lee las instrucciones y observa cómo orientan a Copilot durante el proceso de pruebas y lint.
+5. Fíjate en que la habilidad todavía no incluye la sección **Formato del informe de resultados**.
 
 ## Ejecutar la habilidad antes de realizar un cambio
 
@@ -44,7 +45,7 @@ Las habilidades se pueden invocar directamente mediante un comando con barra dia
 2. Utiliza la indicación siguiente para invocar la habilidad:
 
     ```plaintext
-    Run the quality-checks skill for unit tests, lint, and type checks.
+    Ejecuta la habilidad quality-checks para las pruebas unitarias, el lint y las comprobaciones de tipos.
     ```
 
 3. Observa el informe final.
@@ -58,9 +59,9 @@ Queremos un informe mejor que indique qué se ha ejecutado, si ha tenido éxito 
 3. Añade la siguiente sección al final del archivo:
 
     ```markdown
-    ## Results output formatting
+    ## Formato del informe de resultados
 
-    Upon completion, report each command that ran and whether it passed, failed, or was blocked. Include test counts, durations, errors, warnings, and other metrics only when the tool reports them. Identify the next action for any failure or blocker, and never describe a skipped or incomplete check as passed.
+    Al terminar, indica cada comando ejecutado y si se ha superado, ha fallado o ha quedado bloqueado. Incluye el número de pruebas, la duración, los errores, las advertencias y otras métricas solo cuando la herramienta las haya proporcionado. Indica qué hacer a continuación si se produce un error o un bloqueo, y nunca describas una comprobación omitida o incompleta como superada.
     ```
 
 El archivo se guardará automáticamente.
@@ -73,7 +74,7 @@ Una vez realizado el cambio, veamos cómo funciona. Utilizaremos exactamente la 
 2. Utiliza la indicación siguiente para invocar la habilidad:
 
     ```plaintext
-    Run the quality-checks skill for unit tests, lint, and type checks.
+    Ejecuta la habilidad quality-checks para las pruebas unitarias, el lint y las comprobaciones de tipos.
     ```
 
 3. Observa el informe final.
@@ -93,10 +94,10 @@ Este cambio acompañará al filtrado en la PR de la funcionalidad. A continuaci�
 Estos ejemplos de la comunidad son referencias, no tareas adicionales. Revisa sus requisitos previos y su comportamiento antes de adoptarlos:
 
 - [Especificación de Agent Skills][skill-spec].
-- [Flujo de contribución: `make-repo-contribution`][contribution-example].
+- [Flujo de trabajo para contribuir: `make-repo-contribution`][contribution-example].
 - [Documentos de requisitos: `prd`][prd-example].
 - [Diagramas y un script de exportación incluido: `drawio`][drawio-example].
-- [Pruebas de navegador: `webapp-testing`][browser-example].
+- [Pruebas del navegador: `webapp-testing`][browser-example].
 
 El ejemplo de contribución original se llama `make-repo-contribution`; las plantillas antiguas de Tailspin utilizaban otro nombre, `make-contribution`. Este taller no depende de ninguna de esas habilidades de contribución.
 
